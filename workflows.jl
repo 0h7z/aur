@@ -24,6 +24,7 @@ const PUSH_REJ = "error: failed to push some refs to"
 const URL_AUR = "https://github.com/archlinux/aur" # https://aur.archlinux.org
 const URL_DEB = "https://deb.debian.org/debian"
 
+const ciname = Symbol ∘ first ∘ splitext ∘ basename
 const cquote(s::SymOrStr)::String = "\$'$(escape(s, "'"))'"
 const escape(s::SymOrStr, xs...; kw...) = escape_string(s, xs...; kw...)
 const escape(sym::Symbol, xs...; kw...) = escape(string(sym), xs...; kw...)
@@ -32,6 +33,21 @@ const mirror = String[
 	raw"https://mirror.freedif.org/archlinux/$repo/os/$arch" # SG # https://archlinux.org/mirrors/freedif.org/
 	raw"https://mirrors.dotsrc.org/archlinux/$repo/os/$arch" # DK # https://archlinux.org/mirrors/dotsrc.org/
 	raw"https://mirrors.kernel.org/archlinux/$repo/os/$arch" # US # https://archlinux.org/mirrors/kernel.org/
+]
+const header = [ # https://docs.github.com/actions/reference/workflows-and-actions/workflow-syntax
+	:env => LDict(
+		:BASHOPTS              => S"globstar",
+		:FORCE_COLOR           => true,
+		:JULIA_NUM_THREADS     => S"auto,auto",
+		:JULIA_PKG_USE_CLI_GIT => true,
+		:JULIA_PROJECT         => "@.",
+	),
+	:defaults => LDict(
+		:run => S"{ shell: bash }",
+	),
+	:concurrency => LDict(
+		:group => S"${{ github.workflow }}-${{ github.ref }}",
+	),
 ]
 
 const ACT_ARTIFACT(pat::SymOrStr) = LDict(
@@ -261,8 +277,9 @@ function makepkg(pkgbases::Vector{String}, v::String)::Int
 	f = ".github/workflows/make-$p.yml"
 	mkpath(dirname(f))
 	write(f,
+		yaml(header...), "\n",
 		yaml(
-			:env => LDict(:BASHOPTS => S"globstar"),
+			:name => ciname(f),
 			:on => LDict(
 				:workflow_dispatch => nothing,
 				:push => LDict(
@@ -273,7 +290,6 @@ function makepkg(pkgbases::Vector{String}, v::String)::Int
 			:jobs => LDict(
 				:makepkg => JOB_MAKE(pkgbases, readchomp(q)),
 			),
-			delim = "\n",
 		),
 	)
 end
@@ -283,8 +299,9 @@ function makepkg(pkgbases::Vector{String})::Int
 	mkpath(dirname(f))
 	isdir(p) || return 0
 	write(f,
+		yaml(header...), "\n",
 		yaml(
-			:env => LDict(:BASHOPTS => S"globstar"),
+			:name => ciname(f),
 			:on => LDict(
 				:workflow_dispatch => nothing,
 				:push => LDict(
@@ -295,7 +312,6 @@ function makepkg(pkgbases::Vector{String})::Int
 			:jobs => LDict(
 				:makepkg => JOB_MAKE(pkgbases),
 			),
-			delim = "\n",
 		),
 	)
 end
@@ -304,8 +320,9 @@ function syncpkg(pkgbases::Vector{String})::Int
 	f = ".github/workflows/repo-sync.yml"
 	mkpath(dirname(f))
 	write(f,
+		yaml(header...), "\n",
 		yaml(
-			:env => LDict(:BASHOPTS => S"globstar"),
+			:name => ciname(f),
 			:on => LDict(
 				:workflow_dispatch => nothing,
 				:push => LDict(
@@ -317,7 +334,6 @@ function syncpkg(pkgbases::Vector{String})::Int
 			:jobs => LDict(
 				@. p(pkgbases) => JOB_SYNC(pkgbases)
 			),
-			delim = "\n",
 		),
 	)
 end
@@ -325,8 +341,9 @@ function updtpkg(dict::AbstractDict)::Int
 	f = ".github/workflows/repo-updt.yml"
 	mkpath(dirname(f))
 	write(f,
+		yaml(header...), "\n",
 		yaml(
-			:env => LDict(:BASHOPTS => S"globstar"),
+			:name => ciname(f),
 			:on => LDict(
 				:workflow_dispatch => nothing,
 				:push => LDict(
@@ -338,7 +355,6 @@ function updtpkg(dict::AbstractDict)::Int
 			:jobs => LDict(
 				:updtpkg => JOB_UPDT(dict),
 			),
-			delim = "\n",
 		),
 	)
 end

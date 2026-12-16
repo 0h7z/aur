@@ -1,6 +1,15 @@
 env:
   BASHOPTS: globstar
+  FORCE_COLOR: true
+  JULIA_NUM_THREADS: auto,auto
+  JULIA_PKG_USE_CLI_GIT: true
+  JULIA_PROJECT: "@."
+defaults:
+  run: { shell: bash }
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
 
+name: make-libcurl-julia-bin
 on:
   workflow_dispatch: ~
   push:
@@ -8,7 +17,6 @@ on:
       - "master"
     paths:
       - ".github/packages/libcurl-julia-bin/version.txt"
-
 jobs:
   makepkg:
     container: archlinux:base-devel

@@ -1,0 +1,134 @@
+# This file is machine-generated - editing it directly is not advised
+
+julia_version = "1.13.5"
+manifest_format = "2.1"
+project_hash = "4ec867d679266baa02742b6a0ca9c54811b0ff60"
+
+[[deps.Artifacts]]
+uuid = "56f22d72-fd6d-98f1-02f0-08ddc0907c33"
+version = "1.11.0"
+
+[[deps.Base64]]
+uuid = "2a0f44e3-6c83-55bd-87e4-b1978d98bd5f"
+version = "1.11.0"
+
+[[deps.Dates]]
+deps = ["Printf"]
+uuid = "ade2ca70-3891-5945-98fb-dc099432e06a"
+version = "1.11.0"
+
+[[deps.DelimitedFiles]]
+deps = ["Mmap"]
+git-tree-sha1 = "9e2f36d3c96a820c678f2f1f1782582fcf685bae"
+registries = "General"
+uuid = "8bb1440f-4735-579b-a4ab-409b98df4dab"
+version = "1.9.1"
+
+[[deps.Exts]]
+deps = ["DelimitedFiles", "Logging", "OrderedCollections", "Reexport"]
+git-tree-sha1 = "257d1be699f66a3eedfff99fbb20632ea3a2db37"
+registries = "0hjl"
+uuid = "0b12d779-4123-4875-9d6c-e33c2e29e2c9"
+version = "0.2.20"
+
+    [deps.Exts.extensions]
+    DataFramesExt = "DataFrames"
+    DatesExt = "Dates"
+    FITSIODataFramesExt = ["DataFrames", "FITSIO"]
+    FITSIOExt = "FITSIO"
+    PkgExt = "Pkg"
+    PythonCallExt = "PythonCall"
+    StatisticsExt = "StatsBase"
+    YAMLExt = "YAML"
+
+    [deps.Exts.weakdeps]
+    CFITSIO = "3b1b4be9-1499-4b22-8d78-7db3344d1961"
+    DataFrames = "a93c6f00-e57d-5684-b7b6-d8193f3e46c0"
+    Dates = "ade2ca70-3891-5945-98fb-dc099432e06a"
+    FITSIO = "525bcba6-941b-5504-bd06-fd0dc1a4d2eb"
+    Pkg = "44cfe95a-1eb2-52ea-b672-e2afdf69b78f"
+    PythonCall = "6099a3de-0909-46bc-b1f4-468b9a2dfc0d"
+    Statistics = "10745b16-79ce-11e8-11f9-7d13ad32a3b2"
+    StatsBase = "2913bbd2-ae8a-5f71-8c99-4fb6c76f3a91"
+    YAML = "ddb6d928-2868-570f-bddf-ab3f9cf99eb6"
+
+[[deps.JLLWrappers]]
+deps = ["Artifacts", "Preferences"]
+git-tree-sha1 = "7204148362dafe5fe6a273f855b8ccbe4df8173e"
+registries = "General"
+uuid = "692b3bcd-3c85-4b1f-b108-f13ce0eb3210"
+version = "1.8.0"
+
+[[deps.Libdl]]
+uuid = "8f399da3-3557-5675-b5ff-fb832c97cbdb"
+version = "1.11.0"
+
+[[deps.Libiconv_jll]]
+deps = ["Artifacts", "JLLWrappers", "Libdl"]
+git-tree-sha1 = "be484f5c92fad0bd8acfef35fe017900b0b73809"
+registries = "General"
+uuid = "94ce4f54-9a6c-5748-9c1c-f9c7231a4531"
+version = "1.18.0+0"
+
+[[deps.Logging]]
+uuid = "56ddb016-857b-54e1-b83d-db4d58db5568"
+version = "1.11.0"
+
+[[deps.Mmap]]
+uuid = "a63ad114-7e13-5084-954f-fe012c677804"
+version = "1.11.0"
+
+[[deps.OrderedCollections]]
+git-tree-sha1 = "b079a6affebde167dad8ffe0d670b53917fbcb68"
+registries = "General"
+uuid = "bac558e1-5e72-5ebc-8fee-abe8a469f55d"
+version = "2.0.3"
+
+[[deps.Preferences]]
+deps = ["TOML"]
+git-tree-sha1 = "aef1987d90dcc2e2cbd919ad10b2d25bcce4f418"
+registries = "General"
+uuid = "21216c6a-2e73-6563-6e65-726566657250"
+version = "1.6.1"
+
+[[deps.Printf]]
+deps = ["Unicode"]
+uuid = "de0858da-6303-5e67-8744-51eddeeeb8d7"
+version = "1.11.0"
+
+[[deps.Reexport]]
+git-tree-sha1 = "45e428421666073eab6f2da5c9d310d99bb12f9b"
+registries = "General"
+uuid = "189a3867-3050-52da-a836-e630ba90ab69"
+version = "1.2.2"
+
+[[deps.StringEncodings]]
+deps = ["Libiconv_jll"]
+git-tree-sha1 = "b765e46ba27ecf6b44faf70df40c57aa3a547dcb"
+registries = "General"
+uuid = "69024149-9ee7-55f6-a4c4-859efe599b68"
+version = "0.3.7"
+
+[[deps.TOML]]
+deps = ["Dates"]
+uuid = "fa267f1f-6049-4f14-aa54-33bafae1ed76"
+version = "1.0.3"
+
+[[deps.Unicode]]
+uuid = "4ec0a83e-493e-50e2-b9ac-8f72acf5a8f5"
+version = "1.11.0"
+
+[[deps.YAML]]
+deps = ["Base64", "Dates", "Printf", "StringEncodings"]
+git-tree-sha1 = "9c685a6e94e255019e2bf9486318147cd42fe34a"
+registries = "General"
+uuid = "ddb6d928-2868-570f-bddf-ab3f9cf99eb6"
+version = "0.4.17"
+
+[registries.0hjl]
+url = "https://github.com/0h7z/0hjl.git"
+uuid = "7b72b01d-f38d-499e-a380-e4075523b21d"
+
+[registries.General]
+url = "https://github.com/JuliaRegistries/General.git"
+uuid = "23338594-aafe-5451-b93e-139f81909106"

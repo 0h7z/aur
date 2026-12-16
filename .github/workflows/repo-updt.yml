@@ -1,6 +1,15 @@
 env:
   BASHOPTS: globstar
+  FORCE_COLOR: true
+  JULIA_NUM_THREADS: auto,auto
+  JULIA_PKG_USE_CLI_GIT: true
+  JULIA_PROJECT: "@."
+defaults:
+  run: { shell: bash }
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
 
+name: repo-updt
 on:
   workflow_dispatch: ~
   push:
@@ -10,7 +19,6 @@ on:
       - ".github/workflows/repo-updt.yml"
   schedule:
     - cron: "0 */8 * * *"
-
 jobs:
   updtpkg:
     container: archlinux:base-devel
